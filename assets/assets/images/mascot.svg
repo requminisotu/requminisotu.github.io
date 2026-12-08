@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bearGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF"/>
+      <stop offset="100%" style="stop-color:#E8EAF6"/>
+    </linearGradient>
+    <linearGradient id="scarfGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#E53935"/>
+      <stop offset="33%" style="stop-color:#FF9800"/>
+      <stop offset="66%" style="stop-color:#FFD600"/>
+      <stop offset="100%" style="stop-color:#4CAF50"/>
+    </linearGradient>
+  </defs>
+  <!-- Тень -->
+  <ellipse cx="128" cy="230" rx="60" ry="12" fill="#000000" opacity="0.1"/>
+  <!-- Тело -->
+  <ellipse cx="128" cy="190" rx="55" ry="50" fill="url(#bearGrad)" stroke="#E0E0E0" stroke-width="1"/>
+  <!-- Живот -->
+  <ellipse cx="128" cy="195" rx="35" ry="25" fill="#F5F5F5"/>
+  <!-- Лапки -->
+  <ellipse cx="90" cy="225" rx="18" ry="12" fill="url(#bearGrad)"/>
+  <ellipse cx="166" cy="225" rx="18" ry="12" fill="url(#bearGrad)"/>
+  <!-- Подошвы лапок -->
+  <ellipse cx="90" cy="228" rx="10" ry="5" fill="#BDBDBD"/>
+  <ellipse cx="166" cy="228" rx="10" ry="5" fill="#BDBDBD"/>
+  <!-- Шея/голова -->
+  <ellipse cx="128" cy="115" rx="48" ry="45" fill="url(#bearGrad)" stroke="#E0E0E0" stroke-width="1"/>
+  <!-- Уши -->
+  <ellipse cx="80" cy="75" rx="18" ry="22" fill="url(#bearGrad)"/>
+  <ellipse cx="176" cy="75" rx="18" ry="22" fill="url(#bearGrad)"/>
+  <ellipse cx="80" cy="78" rx="10" ry="12" fill="#F5F5F5"/>
+  <ellipse cx="176" cy="78" rx="10" ry="12" fill="#F5F5F5"/>
+  <!-- Мордочка -->
+  <ellipse cx="128" cy="125" rx="22" ry="16" fill="#F5F5F5"/>
+  <!-- Нос -->
+  <ellipse cx="128" cy="130" rx="8" ry="6" fill="#3E2723"/>
+  <ellipse cx="125" cy="128" rx="2" ry="1.5" fill="#5D4037" opacity="0.5"/>
+  <!-- Рот (улыбка) -->
+  <path d="M112,138 Q128,148 144,138" stroke="#3E2723" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M128,138 Q128,144 128,144" stroke="#3E2723" stroke-width="2" fill="none"/>
+  <!-- Глаза -->
+  <ellipse cx="110" cy="110" rx="9" ry="11" fill="#1A237E"/>
+  <ellipse cx="146" cy="110" rx="9" ry="11" fill="#1A237E"/>
+  <!-- Блики в глазах -->
+  <circle cx="113" cy="107" r="3" fill="white"/>
+  <circle cx="149" cy="107" r="3" fill="white"/>
+  <circle cx="110" cy="113" r="1.5" fill="white" opacity="0.5"/>
+  <circle cx="146" cy="113" r="1.5" fill="white" opacity="0.5"/>
+  <!-- Брови -->
+  <g stroke="#3E2723" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <path d="M98,100 Q110,95 122,100"/>
+    <path d="M158,100 Q146,95 134,100"/>
+  </g>
+  <!-- Щёки -->
+  <ellipse cx="95" cy="120" rx="10" ry="6" fill="#FFCCBC" opacity="0.7"/>
+  <ellipse cx="161" cy="120" rx="10" ry="6" fill="#FFCCBC" opacity="0.7"/>
+  <!-- Шарф -->
+  <path d="M90,155 Q110,150 128,160 Q146,150 166,155" stroke="url(#scarfGrad)" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <!-- Кончики шарфа -->
+  <path d="M90,155 Q70,150 60,170" stroke="url(#scarfGrad)" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <path d="M166,155 Q186,150 196,170" stroke="url(#scarfGrad)" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <!-- Узоры на шарфе -->
+  <g stroke="white" stroke-width="1.5" opacity="0.6">
+    <line x1="95" y1="152" x2="115" y2="158"/>
+    <line x1="105" y1="150" x2="125" y2="156"/>
+    <line x1="135" y1="158" x2="155" y2="152"/>
+    <line x1="145" y1="160" x2="165" y2="154"/>
+  </g>
+</svg>

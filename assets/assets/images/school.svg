@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="roofGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#C62828"/>
+      <stop offset="100%" style="stop-color:#B71C1C"/>
+    </linearGradient>
+    <linearGradient id="wallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#F5F5F5"/>
+      <stop offset="100%" style="stop-color:#EEEEEE"/>
+    </linearGradient>
+  </defs>
+  <!-- Трава -->
+  <ellipse cx="128" cy="245" rx="130" ry="30" fill="#81C784"/>
+  <!-- Двор -->
+  <rect x="30" y="190" width="196" height="60" rx="5" fill="#E8F5E9"/>
+  <!-- Основное здание -->
+  <rect x="40" y="90" width="176" height="100" rx="0" fill="url(#wallGrad)"/>
+  <!-- Крыша -->
+  <path d="M20,90 L128,10 L236,90 Z" fill="url(#roofGrad)"/>
+  <path d="M30,90 L128,25 L226,90 Z" fill="#EF9A9A" opacity="0.3"/>
+  <!-- Колокольня/флаг -->
+  <rect x="123" y="35" width="10" height="40" fill="#795548"/>
+  <path d="M133,35 L160,50 L133,65 Z" fill="#C62828"/>
+  <!-- Окна (ряд) -->
+  <g>
+    <g transform="translate(55, 110)">
+      <rect x="0" y="0" width="32" height="40" rx="3" fill="#64B5F6"/>
+      <rect x="0" y="0" width="32" height="40" rx="3" fill="none" stroke="#BBDEFB" stroke-width="2"/>
+      <line x1="16" y1="0" x2="16" y2="40" stroke="#BBDEFB" stroke-width="2"/>
+      <line x1="0" y1="20" x2="32" y2="20" stroke="#BBDEFB" stroke-width="2"/>
+    </g>
+    <g transform="translate(105, 110)">
+      <rect x="0" y="0" width="32" height="40" rx="3" fill="#64B5F6"/>
+      <rect x="0" y="0" width="32" height="40" rx="3" fill="none" stroke="#BBDEFB" stroke-width="2"/>
+      <line x1="16" y1="0" x2="16" y2="40" stroke="#BBDEFB" stroke-width="2"/>
+      <line x1="0" y1="20" x2="32" y2="20" stroke="#BBDEFB" stroke-width="2"/>
+    </g>
+    <g transform="translate(155, 110)">
+      <rect x="0" y="0" width="32" height="40" rx="3" fill="#64B5F6"/>
+      <rect x="0" y="0" width="32" height="40" rx="3" fill="none" stroke="#BBDEFB" stroke-width="2"/>
+      <line x1="16" y1="0" x2="16" y2="40" stroke="#BBDEFB" stroke-width="2"/>
+      <line x1="0" y1="20" x2="32" y2="20" stroke="#BBDEFB" stroke-width="2"/>
+    </g>
+  </g>
+  <!-- Входная группа -->
+  <rect x="113" y="155" width="30" height="35" rx="3" fill="#4E342E"/>
+  <rect x="118" y="165" width="20" height="25" rx="2" fill="#64B5F6"/>
+  <rect x="118" y="165" width="20" height="25" rx="2" fill="none" stroke="#BBDEFB" stroke-width="1"/>
+  <line x1="128" y1="165" x2="128" y2="190" stroke="#BBDEFB" stroke-width="1"/>
+  <line x1="118" y1="177" x2="138" y2="177" stroke="#BBDEFB" stroke-width="1"/>
+  <!-- Порог -->
+  <rect x="105" y="188" width="46" height="8" rx="2" fill="#BCAAA4"/>
+  <!-- Табличка "ШКОЛА" (прямоугольник) -->
+  <rect x="95" y="55" width="66" height="16" rx="4" fill="#C62828" opacity="0.8"/>
+  <rect x="95" y="55" width="66" height="16" rx="4" fill="none" stroke="white" stroke-width="1.5"/>
+</svg>

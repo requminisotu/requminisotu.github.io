@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="tvBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#616161"/>
+      <stop offset="100%" style="stop-color:#424242"/>
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1A237E"/>
+      <stop offset="100%" style="stop-color:#0D47A1"/>
+    </linearGradient>
+    <linearGradient id="standGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#757575"/>
+      <stop offset="100%" style="stop-color:#424242"/>
+    </linearGradient>
+  </defs>
+  <!-- Стойка -->
+  <rect x="118" y="195" width="20" height="10" rx="2" fill="url(#standGrad)"/>
+  <rect x="108" y="185" width="40" height="12" rx="3" fill="url(#standGrad)"/>
+  <!-- Корпус телевизора -->
+  <rect x="60" y="70" width="136" height="115" rx="8" fill="url(#tvBody)"/>
+  <!-- Экран -->
+  <rect x="72" y="82" width="112" height="85" rx="4" fill="url(#screenGrad)"/>
+  <!-- Шум на экране -->
+  <g fill="#4FC3F7" opacity="0.3">
+    <rect x="80" y="90" width="3" height="3"/>
+    <rect x="95" y="95" width="2" height="2"/>
+    <rect x="110" y="88" width="4" height="4"/>
+    <rect x="130" y="100" width="2" height="2"/>
+    <rect x="150" y="92" width="3" height="3"/>
+    <rect x="85" y="115" width="2" height="2"/>
+    <rect x="105" y="120" width="3" height="3"/>
+    <rect x="125" y="118" width="2" height="2"/>
+    <rect x="145" y="125" width="3" height="3"/>
+    <rect x="165" y="115" width="2" height="2"/>
+    <rect x="80" y="140" width="4" height="4"/>
+    <rect x="110" y="145" width="2" height="2"/>
+    <rect x="135" y="142" width="3" height="3"/>
+    <rect x="160" y="148" width="2" height="2"/>
+  </g>
+  <!-- Кнопки на телевизоре -->
+  <g transform="translate(198, 120)">
+    <circle cx="0" cy="0" r="6" fill="#757575"/>
+    <circle cx="0" cy="18" r="6" fill="#757575"/>
+    <circle cx="0" cy="36" r="6" fill="#757575"/>
+  </g>
+  <!-- Пульт на полу -->
+  <g transform="translate(180, 205)">
+    <rect x="0" y="0" width="30" height="50" rx="8" fill="#424242"/>
+    <circle cx="15" cy="12" r="6" fill="#EF5350" opacity="0.8"/>
+    <rect x="7" y="22" width="16" height="16" rx="3" fill="#616161"/>
+    <rect x="7" y="40" width="16" height="6" rx="2" fill="#616161"/>
+  </g>
+  <!-- Пыль на пульте -->
+  <g fill="#BDBDBD" opacity="0.4">
+    <circle cx="185" cy="210" r="1.5"/>
+    <circle cx="195" cy="220" r="1"/>
+    <circle cx="200" cy="215" r="1.5"/>
+    <circle cx="188" cy="225" r="1"/>
+    <circle cx="198" cy="230" r="1"/>
+  </g>
+  <!-- Лицо на экране (хмурое) -->
+  <g transform="translate(128, 125)">
+    <!-- Брови -->
+    <g stroke="#1A237E" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M-30,-15 Q-20,-25 -10,-15"/>
+      <path d="M30,-15 Q20,-25 10,-15"/>
+    </g>
+    <!-- Глаза -->
+    <ellipse cx="-18" cy="-8" rx="7" ry="9" fill="#1A237E"/>
+    <ellipse cx="18" cy="-8" rx="7" ry="9" fill="#1A237E"/>
+    <circle cx="-15" cy="-11" r="2" fill="white" opacity="0.6"/>
+    <circle cx="21" cy="-11" r="2" fill="white" opacity="0.6"/>
+    <!-- Рот -->
+    <path d="M-22,12 Q0,20 22,12" stroke="#1A237E" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <!-- Щёки -->
+    <ellipse cx="-32" cy="2" rx="6" ry="4" fill="#EF5350" opacity="0.5"/>
+    <ellipse cx="32" cy="2" rx="6" ry="4" fill="#EF5350" opacity="0.5"/>
+  </g>
+  <!-- Знак "нельзя" -->
+  <g transform="translate(128, 125)">
+    <circle r="65" fill="none" stroke="#EF5350" stroke-width="6" opacity="0.8"/>
+    <line x1="-40" y1="-40" x2="40" y2="40" stroke="#EF5350" stroke-width="6" opacity="0.8" stroke-linecap="round"/>
+  </g>
+  <!-- Пустая комната (стены) -->
+  <rect x="0" y="0" width="256" height="256" fill="none" stroke="#E0E0E0" stroke-width="2"/>
+  <line x1="0" y1="256" x2="256" y2="256" stroke="#BCAAA4" stroke-width="40"/>
+</svg>

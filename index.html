@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Энергосеть — головоломка об энергосбережении для 5–7 классов. Соединяй провода, подключай дома, школу и больницу и не включай энергопожирателей!">
+  <meta name="theme-color" content="#2E7D32">
+  <meta name="format-detection" content="telephone=no">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Энергосеть">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
+
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <title>Энергосеть</title>
+
+  <style>
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      background: #E8F5E9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      z-index: 10000;
+      max-width: 440px;
+      margin: 0 auto;
+      display: none;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    body[data-screen="menu"] .bottom-bar {
+      display: flex;
+    }
+
+    .bottom-bar > * {
+      pointer-events: auto;
+    }
+
+    .install-prompt {
+      display: none;
+      position: relative;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px 44px 14px 14px;
+      background: #ffffff;
+      border: 2px solid #43A047;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+      color: #1B5E20;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .install-prompt.show {
+      display: flex;
+    }
+
+    .install-close {
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #546E7A;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .install-close:hover,
+    .install-close:active {
+      background: #ECEFF1;
+    }
+
+    .install-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      flex: 0 0 48px;
+    }
+
+    .install-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .install-title {
+      margin: 0 0 3px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #1B5E20;
+    }
+
+    .install-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.35;
+      color: #37474F;
+    }
+
+    .install-text b {
+      color: #1B5E20;
+    }
+
+    .install-button {
+      margin-top: 8px;
+      border: 0;
+      border-radius: 11px;
+      padding: 8px 16px;
+      background: #43A047;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .install-button:active {
+      background: #2E7D32;
+    }
+
+    .ios-share {
+      display: inline-block;
+      padding: 0 3px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #1565C0;
+    }
+
+    .apk-button {
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top, 0px));
+      left: 12px;
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px 8px 10px;
+      border-radius: 999px;
+      background: #1B5E20;
+      color: #ffffff;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    body[data-screen="menu"] .apk-button:not([hidden]) {
+      display: flex;
+    }
+
+    .apk-button[hidden] {
+      display: none;
+    }
+
+    .apk-button:active {
+      background: #154A18;
+    }
+
+    .apk-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      flex: 0 0 26px;
+      border-radius: 50%;
+      background: #43A047;
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .apk-text {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .file-warning {
+      position: fixed;
+      inset: 0;
+      z-index: 20000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-sizing: border-box;
+      background: #E8F5E9;
+      color: #1B5E20;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .file-warning[hidden] {
+      display: none;
+    }
+
+    .file-warning-card {
+      max-width: 520px;
+      padding: 24px;
+      background: #ffffff;
+      border: 2px solid #43A047;
+      border-radius: 18px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.16);
+    }
+
+    .file-warning-card h1 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .file-warning-card p {
+      margin: 0 0 10px;
+    }
+
+    .file-warning-card code {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: #ECEFF1;
+      font-size: 14px;
+    }
+
+    .file-warning-card a {
+      color: #1565C0;
+    }
+  </style>
+</head>
+<body>
+  <div id="file-warning" class="file-warning" hidden>
+    <div class="file-warning-card">
+      <h1>Игра не запустится прямо с диска</h1>
+      <p>
+        Файл открыт как <code>file:///...</code>. В этом режиме браузер запрещает
+        загружать части игры, поэтому виден только белый экран. Это не ошибка
+        игры.
+      </p>
+      <p>
+        Откройте игру по адресу
+        <a href="https://requminisotu.github.io/">https://requminisotu.github.io/</a>
+        или запустите локальный сервер в папке с файлами:
+      </p>
+      <p><code>python -m http.server 8080</code></p>
+      <p>и откройте <code>http://localhost:8080</code>.</p>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div id="install-prompt" class="install-prompt" role="dialog" aria-labelledby="install-title">
+      <button id="install-close" class="install-close" type="button" aria-label="Закрыть">×</button>
+      <img class="install-icon" src="icons/Icon-192.png" alt="" width="48" height="48">
+      <div class="install-body">
+        <div id="install-title" class="install-title">Установить «Энергосеть»</div>
+        <div id="install-text" class="install-text"></div>
+        <button id="install-button" class="install-button" type="button" hidden>Установить</button>
+      </div>
+    </div>
+  </div>
+
+  <a id="apk-button" class="apk-button" href="energoset.apk" download="energoset.apk"
+     type="application/vnd.android.package-archive" hidden>
+    <span class="apk-badge" aria-hidden="true">↓</span>
+    <span class="apk-text">Скачать APK</span>
+  </a>
+
+  <noscript>
+    Для запуска игры нужен JavaScript. Включите его в настройках браузера.
+  </noscript>
+
+  <script>
+
+    (function () {
+
+      document.body.setAttribute('data-screen', 'menu');
+      if (location.protocol === 'file:') {
+        document.getElementById('file-warning').hidden = false;
+        return;
+      }
+      var script = document.createElement('script');
+      script.src = 'flutter_bootstrap.js';
+      script.async = true;
+      document.body.appendChild(script);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var promptEl = document.getElementById('install-prompt');
+      var closeEl = document.getElementById('install-close');
+      var titleEl = document.getElementById('install-title');
+      var textEl = document.getElementById('install-text');
+      var installBtn = document.getElementById('install-button');
+
+      var DISMISS_KEY = 'energoset_pwa_install_dismissed_until';
+      var DISMISS_MS = 7 * 24 * 60 * 60 * 1000;
+      var deferredPrompt = null;
+      var fallbackTimer = null;
+
+      var ua = navigator.userAgent || '';
+      var isIOS = /iPad|iPhone|iPod/.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/.test(ua);
+      var isMobile = isIOS || isAndroid;
+      var isStandalone = window.navigator.standalone === true ||
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+
+      var apkButton = document.getElementById('apk-button');
+      function updateApkButton() {
+        if (!apkButton) return;
+        apkButton.hidden = !isAndroid || navigator.onLine === false;
+      }
+      updateApkButton();
+      window.addEventListener('online', updateApkButton);
+      window.addEventListener('offline', updateApkButton);
+
+      function isDismissed() {
+        try {
+          return Date.now() < Number(localStorage.getItem(DISMISS_KEY) || 0);
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function showPrompt() {
+        if (!isMobile || isStandalone || isDismissed()) return;
+        promptEl.classList.add('show');
+        updateApkButton();
+      }
+
+      function hidePrompt() {
+        promptEl.classList.remove('show');
+        if (fallbackTimer) {
+          clearTimeout(fallbackTimer);
+          fallbackTimer = null;
+        }
+        updateApkButton();
+      }
+
+      function dismissPrompt() {
+        hidePrompt();
+        try {
+          localStorage.setItem(DISMISS_KEY, String(Date.now() + DISMISS_MS));
+        } catch (_) {}
+      }
+
+      closeEl.addEventListener('click', dismissPrompt);
+
+      if (isIOS) {
+        titleEl.textContent = 'Добавить на экран «Домой»';
+        textEl.innerHTML = 'Нажми <b>«Поделиться»</b> ' +
+          '<span class="ios-share" aria-hidden="true">⬆</span> в Safari, ' +
+          'затем выбери <b>«На экран „Домой“»</b>.';
+        installBtn.hidden = true;
+        setTimeout(showPrompt, 1500);
+      } else if (isAndroid) {
+        window.addEventListener('beforeinstallprompt', function (event) {
+          event.preventDefault();
+          deferredPrompt = event;
+          titleEl.textContent = 'Установить «Энергосеть»';
+          textEl.textContent = 'Игра будет открываться с иконки на главном экране.';
+          installBtn.hidden = false;
+          showPrompt();
+        });
+
+        installBtn.addEventListener('click', async function () {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          try {
+            await deferredPrompt.userChoice;
+          } catch (_) {}
+          deferredPrompt = null;
+          hidePrompt();
+        });
+
+        fallbackTimer = setTimeout(function () {
+          if (deferredPrompt || isStandalone || isDismissed()) return;
+          titleEl.textContent = 'Установить «Энергосеть»';
+          textEl.textContent = 'Открой меню Chrome (⋮) и выбери «Установить приложение».';
+          installBtn.hidden = true;
+          showPrompt();
+        }, 3000);
+      }
+
+      window.addEventListener('appinstalled', hidePrompt);
+    })();
+  </script>
+
+  <script>
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        var cleanup = Promise.resolve();
+        if (navigator.serviceWorker.getRegistrations) {
+          cleanup = navigator.serviceWorker.getRegistrations().then(function (regs) {
+            return Promise.all(regs.map(function (reg) {
+              if (reg.active && /flutter_service_worker\.js$/.test(reg.active.scriptURL)) {
+                return reg.unregister();
+              }
+            }));
+          });
+        }
+        cleanup.then(function () {
+          return navigator.serviceWorker.register('sw.js');
+        }).catch(function (error) {
+          console.warn('Service worker не зарегистрировался:', error);
+        });
+      });
+    }
+  </script>
+</body>
+</html>

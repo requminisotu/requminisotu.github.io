@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="lampGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFF3E0"/>
+      <stop offset="50%" style="stop-color:#FFE082"/>
+      <stop offset="100%" style="stop-color:#FFB300"/>
+    </linearGradient>
+    <linearGradient id="baseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#757575"/>
+      <stop offset="100%" style="stop-color:#424242"/>
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" style="stop-color:#FFD600;stop-opacity:0.4"/>
+      <stop offset="100%" style="stop-color:#FFB300;stop-opacity:0"/>
+    </radialGradient>
+  </defs>
+  <!-- Основание -->
+  <rect x="108" y="190" width="40" height="12" rx="3" fill="url(#baseGrad)"/>
+  <rect x="118" y="180" width="20" height="12" rx="2" fill="url(#baseGrad)"/>
+  <!-- Ножка -->
+  <rect x="123" y="155" width="10" height="25" rx="1" fill="url(#baseGrad)"/>
+  <!-- Колба лампы -->
+  <path d="M108,155 Q128,110 148,155 L148,155 L108,155 Z" fill="url(#lampGlass)" stroke="#E65100" stroke-width="2"/>
+  <!-- Спираль внутри -->
+  <g stroke="#E65100" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <path d="M118,145 Q128,130 138,145"/>
+    <path d="M120,138 Q128,125 136,138"/>
+    <path d="M122,131 Q128,120 134,131"/>
+    <path d="M124,124 Q128,115 132,124"/>
+  </g>
+  <!-- Свечение -->
+  <ellipse cx="128" cy="125" rx="25" ry="20" fill="url(#glowGrad)"/>
+  <!-- Лицо (хмурое) -->
+  <!-- Брови -->
+  <g stroke="#3E2723" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M108,118 Q118,110 128,118"/> <!-- Левая бровь -->
+    <path d="M148,118 Q138,110 128,118"/> <!-- Правая бровь -->
+  </g>
+  <!-- Глаза -->
+  <ellipse cx="110" cy="122" rx="8" ry="10" fill="#3E2723"/>
+  <ellipse cx="146" cy="122" rx="8" ry="10" fill="#3E2723"/>
+  <!-- Блики в глазах -->
+  <circle cx="113" cy="119" r="2" fill="white" opacity="0.7"/>
+  <circle cx="149" cy="119" r="2" fill="white" opacity="0.7"/>
+  <!-- Рот (хмурый) -->
+  <path d="M110,145 Q128,155 146,145" stroke="#3E2723" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- Щёки (красные от злости) -->
+  <ellipse cx="98" cy="130" rx="8" ry="5" fill="#EF5350" opacity="0.5"/>
+  <ellipse cx="158" cy="130" rx="8" ry="5" fill="#EF5350" opacity="0.5"/>
+  <!-- Знак "нельзя" поверх -->
+  <g transform="translate(128, 128)">
+    <circle r="55" fill="none" stroke="#EF5350" stroke-width="6" opacity="0.8"/>
+    <line x1="-35" y1="-35" x2="35" y2="35" stroke="#EF5350" stroke-width="6" opacity="0.8" stroke-linecap="round"/>
+  </g>
+</svg>

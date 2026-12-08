@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 1400" width="768" height="1400" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2FBF4"/>
+      <stop offset="45%" stop-color="#DDF3E4"/>
+      <stop offset="100%" stop-color="#B9E4C6"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE082" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#FFD54F" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFD54F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A5DDB8"/>
+      <stop offset="100%" stop-color="#79C795"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7FCB98"/>
+      <stop offset="100%" stop-color="#4FAE72"/>
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#56B174"/>
+      <stop offset="100%" stop-color="#2E8B57"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E88E5"/>
+      <stop offset="100%" stop-color="#0D47A1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="768" height="1400" fill="url(#sky)"/>
+
+  <!-- Солнце -->
+  <circle cx="636" cy="188" r="150" fill="url(#sunGlow)"/>
+  <circle cx="636" cy="188" r="56" fill="#FFD54F"/>
+  <circle cx="636" cy="188" r="42" fill="#FFE082"/>
+
+  <!-- Облака -->
+  <g fill="#FFFFFF" opacity="0.85">
+    <ellipse cx="176" cy="180" rx="84" ry="30"/>
+    <ellipse cx="230" cy="162" rx="54" ry="26"/>
+    <ellipse cx="124" cy="164" rx="46" ry="22"/>
+    <ellipse cx="560" cy="360" rx="66" ry="22" opacity="0.7"/>
+    <ellipse cx="600" cy="346" rx="40" ry="18" opacity="0.7"/>
+  </g>
+
+  <!-- Дальние холмы -->
+  <path d="M0,760 C120,660 240,700 360,750 C480,800 600,690 768,740 L768,1400 L0,1400 Z" fill="url(#hillBack)"/>
+  <path d="M0,900 C150,800 300,860 430,900 C560,940 680,860 768,890 L768,1400 L0,1400 Z" fill="url(#hillMid)"/>
+
+  <!-- Ветряки -->
+  <g stroke="#F7FBF8" stroke-linecap="round">
+    <g transform="translate(150,690)">
+      <line x1="0" y1="0" x2="0" y2="190" stroke-width="12"/>
+      <g stroke-width="10">
+        <line x1="0" y1="0" x2="0" y2="-86"/>
+        <line x1="0" y1="0" x2="76" y2="44"/>
+        <line x1="0" y1="0" x2="-76" y2="44"/>
+      </g>
+      <circle cx="0" cy="0" r="12" fill="#F7FBF8" stroke="none"/>
+      <ellipse cx="0" cy="196" rx="34" ry="8" fill="#2E7D32" opacity="0.18" stroke="none"/>
+    </g>
+    <g transform="translate(604,742) scale(0.82)">
+      <line x1="0" y1="0" x2="0" y2="190" stroke-width="12"/>
+      <g stroke-width="10">
+        <line x1="0" y1="0" x2="62" y2="-56"/>
+        <line x1="0" y1="0" x2="80" y2="30"/>
+        <line x1="0" y1="0" x2="-74" y2="14"/>
+      </g>
+      <circle cx="0" cy="0" r="12" fill="#F7FBF8" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- Передний холм и тропинка -->
+  <path d="M0,1050 C160,960 330,1010 470,1060 C600,1104 700,1050 768,1030 L768,1400 L0,1400 Z" fill="url(#hillFront)"/>
+  <path d="M310,1400 C330,1290 390,1230 450,1180 C500,1140 530,1100 540,1060" fill="none" stroke="#DDF3E4" stroke-width="30" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Солнечные панели -->
+  <g transform="translate(520,1150) rotate(-8)">
+    <rect x="0" y="0" width="190" height="96" rx="8" fill="url(#panel)" stroke="#0D47A1" stroke-width="4"/>
+    <g stroke="#90CAF9" stroke-width="2" opacity="0.7">
+      <line x1="47" y1="0" x2="47" y2="96"/>
+      <line x1="95" y1="0" x2="95" y2="96"/>
+      <line x1="143" y1="0" x2="143" y2="96"/>
+      <line x1="0" y1="32" x2="190" y2="32"/>
+      <line x1="0" y1="64" x2="190" y2="64"/>
+    </g>
+    <line x1="40" y1="96" x2="30" y2="130" stroke="#795548" stroke-width="6"/>
+    <line x1="150" y1="96" x2="160" y2="130" stroke="#795548" stroke-width="6"/>
+  </g>
+
+  <!-- Кустики и деревья -->
+  <g fill="#2E7D32" opacity="0.85">
+    <ellipse cx="120" cy="1250" rx="42" ry="18"/>
+    <ellipse cx="90" cy="1262" rx="30" ry="14"/>
+    <ellipse cx="660" cy="1300" rx="38" ry="15"/>
+  </g>
+  <g>
+    <rect x="250" y="1210" width="10" height="46" rx="4" fill="#795548"/>
+    <circle cx="255" cy="1200" r="34" fill="#43A047"/>
+    <circle cx="232" cy="1214" r="24" fill="#4CAF50"/>
+    <circle cx="278" cy="1214" r="24" fill="#388E3C"/>
+  </g>
+
+  <!-- Лёгкие энергетические искры -->
+  <g fill="#FFFFFF" opacity="0.8">
+    <circle cx="360" cy="470" r="4"/>
+    <circle cx="420" cy="540" r="3"/>
+    <circle cx="300" cy="560" r="3.5"/>
+    <circle cx="470" cy="430" r="2.5"/>
+  </g>
+</svg>
